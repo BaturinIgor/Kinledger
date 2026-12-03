@@ -11,6 +11,7 @@ struct KinledgerApp: App {
         if !ScreenshotData.isActive {
             Diagnostics.shared.start()
             ReportReminderCenter.shared.start()
+            UsageAnalytics.shared.start()
         }
     }
 
@@ -29,15 +30,34 @@ struct KinledgerApp: App {
                 .environment(reminders)
                 .task { pro.start() }
                 .onChange(of: scenePhase) { _, phase in
-                    if phase == .active { model.cloud.syncSoon(delay: .zero) }
+                    if phase == .active {
+                        model.cloud.syncSoon(delay: .zero)
+                        // Entitlements first, so daily_state says Pro correctly on the first launch of the day.
+                        Task {
+                            await pro.refreshEntitlements()
+                            UsageAnalytics.shared.appBecameActive(analyticsState)
+                        }
+                    }
                     // Entries logged today decide whether next 1st's reminder is worth sending.
                     if phase != .inactive, !ScreenshotData.isActive {
                         Task { await reminders.reschedule(entries: model.entries) }
                     }
                 }
+                .onChange(of: pro.isPro) { UsageAnalytics.shared.updateUser(analyticsState) }
+                .onChange(of: model.cloud.isSignedIn) { _, on in
+                    UsageAnalytics.shared.backupChanged(on: on)
+                    UsageAnalytics.shared.updateUser(analyticsState)
+                }
                 .environment(\.careProfile, model.careProfile)
                 .tint(Palette.time)
         }
+    }
+
+    /// Counts for the daily statistics snapshot. Never what the entries say.
+    private var analyticsState: UsageAnalytics.State {
+        UsageAnalytics.State(entries: model.entries, recipients: model.recipients.count, isPro: pro.isPro,
+                             backup: model.cloud.isSignedIn, reminder: reminders.isOn,
+                             country: model.profile?.country.rawValue ?? "none")
     }
 
     private static func makeModel() -> AppModel {

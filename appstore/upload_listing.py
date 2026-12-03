@@ -132,9 +132,13 @@ def version(asc: Client, app_id: str) -> str:
     versions, _ = asc.get_all(f"/v1/apps/{app_id}/appStoreVersions", {"filter[platform]": "IOS"})
     found = next((v for v in versions if v["attributes"]["versionString"] == CONFIG["version"]), None)
     attributes = {"copyright": CONFIG["copyright"], "releaseType": CONFIG["releaseType"]}
-    if found is None and versions:
-        # A new app comes with an empty first version; give it our number.
-        found = versions[0]
+    # A version not yet sent to review takes our number: the empty first version of a new app, or an
+    # update started by hand. A version that is live or in review is never renamed; then a new one is made.
+    editable = {"PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED"}
+    draft = next((v for v in versions
+                  if (v["attributes"].get("appVersionState") or v["attributes"].get("appStoreState")) in editable), None)
+    if found is None and draft:
+        found = draft
         attributes["versionString"] = CONFIG["version"]
     if found:
         patch(asc, "appStoreVersions", found["id"], "version", attributes)
@@ -154,6 +158,9 @@ def version_texts_and_screenshots(asc: Client, version_id: str) -> None:
         locale = locale_dir.name
         attributes = {"description": text(locale, "description"), "keywords": text(locale, "keywords"),
                       "promotionalText": text(locale, "promotional_text"), "supportUrl": text(locale, "support_url")}
+        # What's New: required for every update, refused on the first version of an app.
+        if CONFIG["version"] != "1.0.0":
+            attributes["whatsNew"] = text(locale, "release_notes")
         attributes = {k: v for k, v in attributes.items() if v}
         if locale not in by_locale:
             attributes["locale"] = locale
@@ -288,8 +295,9 @@ def main() -> None:
     print(f"App {apps[0]['attributes']['name']} ({app_id})")
 
     patch(asc, "apps", app_id, "content rights", {"contentRightsDeclaration": CONFIG["contentRights"]})
-    app_info_and_texts(asc, app_id)
+    # The version first: an update's editable app info (name, subtitle) appears only once it exists.
     version_id = version(asc, app_id)
+    app_info_and_texts(asc, app_id)
     version_texts_and_screenshots(asc, version_id)
     review_details(asc, version_id)
     subscription_review_screenshots(asc, app_id)

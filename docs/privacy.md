@@ -5,7 +5,7 @@ permalink: /privacy
 
 # Kinledger Privacy Policy
 
-Last updated: November 18, 2026
+Last updated: December 3, 2026
 
 Kinledger is a care journal: you log the time, money and visits you give to a parent or relative, and send a monthly report to your family. This policy explains what happens to that information.
 
@@ -29,9 +29,13 @@ Sign in with Apple lets you hide your email. Kinledger asks Apple for no name or
 
 ## What Kinledger does not do
 
-- No advertising, analytics, or tracking SDKs, and no tracking across apps or websites.
+- No advertising or tracking SDKs, and no tracking across apps or websites.
 - No selling or renting of data.
 - No medical advice. Kinledger records what you enter and nothing more.
+
+## Anonymous usage statistics
+
+From version 1.0.1, Kinledger uses Google Analytics for Firebase to count how the app is used: for example how many entries are logged, which screens are opened, whether a report was shared, and which plan was bought. It never receives what you write, amounts, categories, receipts, names, contacts or your account. Google sees an app-generated identifier and an approximate location from the network, not linked to you. There is no advertising identifier (IDFA). You can turn this off any time in Me → Share anonymous usage statistics.
 
 ## Cloud backup
 

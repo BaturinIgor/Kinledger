@@ -90,6 +90,7 @@ final class AppModel {
 
     func moveToTrash(_ id: UUID) {
         perform { try store.moveToTrash(id) }
+        UsageAnalytics.shared.entryTrashed(total: entries.count)
     }
 
     func restoreFromTrash(_ id: UUID) {

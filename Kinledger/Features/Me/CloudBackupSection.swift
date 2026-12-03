@@ -38,7 +38,11 @@ struct CloudBackupSection: View {
                     .foregroundStyle(Palette.textSecondary)
                 Button("Turn off all report links") {
                     Task {
-                        if let failure = await cloud.revokeReportLinks() { model.problem = failure }
+                        if let failure = await cloud.revokeReportLinks() {
+                            model.problem = failure
+                        } else {
+                            UsageAnalytics.shared.reportLinksRevoked()
+                        }
                     }
                 }
                 Button("Delete cloud account", role: .destructive) { isDeleting = true }
@@ -166,7 +170,12 @@ struct DeleteAccountSheet: View {
             Task {
                 let failure = await cloud.deleteAccount(appleAuthorizationCode: code)
                 isWorking = false
-                if let failure { message = failure } else { dismiss() }
+                if let failure {
+                    message = failure
+                } else {
+                    UsageAnalytics.shared.cloudAccountDeleted()
+                    dismiss()
+                }
             }
         case .failure(let error):
             if (error as? ASAuthorizationError)?.code == .canceled { return }

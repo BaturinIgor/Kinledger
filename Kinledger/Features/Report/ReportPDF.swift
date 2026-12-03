@@ -4,7 +4,7 @@ enum ReportPDF {
     /// Renders the same `ReportPage` the screen shows into a one-page PDF, light theme.
     @MainActor
     static func render(report: MonthReport, includeNotes: Bool, profile: CareProfile) throws -> URL {
-        let page = ReportPage(report: report, includeNotes: includeNotes)
+        let page = ReportPage(report: report, includeNotes: includeNotes, showsCredit: true)
             .padding(32)
             .frame(width: 612)
             .background(Color.white)

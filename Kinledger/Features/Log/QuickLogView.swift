@@ -249,7 +249,10 @@ struct QuickLogView: View {
             },
             note: trimmedNote.isEmpty ? nil : trimmedNote
         )
-        if model.save(entry) { dismiss() }
+        if model.save(entry) {
+            UsageAnalytics.shared.entrySaved(entry, isNew: editing == nil, total: model.entries.count)
+            dismiss()
+        }
     }
 
     @ViewBuilder

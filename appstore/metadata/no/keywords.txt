@@ -1,1 +1,1 @@
-pårørende,eldre,forelder,dagbok,utgifter,kvitteringer,familie,rapport,demens,mamma,pappa,omsorg
+pårørende,eldre,dagbok,utgifter,kvitteringer,familie,rapport,demens,mamma,pappa,omsorg

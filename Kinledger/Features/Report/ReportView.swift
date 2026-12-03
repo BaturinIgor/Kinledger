@@ -6,6 +6,7 @@ struct ReportView: View {
     @Environment(ProStore.self) private var pro
     @Environment(ReportReminderCenter.self) private var reminders
     @State private var showPaywall = false
+    @State private var paywallSource = "report_pdf"
     @State private var month: Date = Calendar.current.startOfMonth(for: .now)
     @State private var includeNotes = false
     @State private var shared: SharedFile?
@@ -30,6 +31,10 @@ struct ReportView: View {
                         }
                     }
                     .pickerStyle(.menu)
+                    .onChange(of: month) { _, new in
+                        let back = Calendar.current.dateComponents([.month], from: new, to: Calendar.current.startOfMonth(for: .now)).month ?? 0
+                        UsageAnalytics.shared.reportMonthChanged(monthsBack: back)
+                    }
 
                     ReportPage(report: report, includeNotes: includeNotes)
 
@@ -37,14 +42,14 @@ struct ReportView: View {
                         .padding(.horizontal, 4)
 
                     PrimaryButton(title: pro.isPro ? String(localized: "Share PDF") : String(localized: "Share PDF with Pro")) {
-                        if pro.isPro { sharePDF() } else { showPaywall = true }
+                        if pro.isPro { sharePDF() } else { paywallSource = "report_pdf"; showPaywall = true }
                     }
                         .disabled(report.entries.isEmpty)
                         .accessibilityIdentifier("sharePDF")
 
                     if model.cloud.isSignedIn {
                         Button {
-                            if pro.isPro { Task { await shareLink() } } else { showPaywall = true }
+                            if pro.isPro { Task { await shareLink() } } else { paywallSource = "report_link"; showPaywall = true }
                         } label: {
                             Label(isMakingLink ? String(localized: "Making the link…") : String(localized: "Share a private link"), systemImage: "link")
                                 .frame(maxWidth: .infinity, minHeight: Metrics.minTouch)
@@ -75,7 +80,7 @@ struct ReportView: View {
             .sheet(item: $shared, onDismiss: askForReminder) { file in
                 ShareSheet(items: [file.url])
             }
-            .sheet(isPresented: $showPaywall) { PaywallView() }
+            .sheet(isPresented: $showPaywall) { PaywallView(source: paywallSource) }
             .sheet(item: $sharedLink, onDismiss: askForReminder) { link in
                 ShareSheet(items: [link.url])
             }
@@ -91,14 +96,19 @@ struct ReportView: View {
         isMakingLink = true
         defer { isMakingLink = false }
         switch await model.cloud.shareReportLink(month: month, includeNotes: includeNotes) {
-        case .success(let url): sharedLink = SharedLink(url: url)
-        case .failure(let failure): model.problem = failure.message
+        case .success(let url):
+            sharedLink = SharedLink(url: url)
+            UsageAnalytics.shared.reportShared(via: "link", includeNotes: includeNotes, entries: report.entries.count)
+        case .failure(let failure):
+            UsageAnalytics.shared.reportLinkFailed()
+            model.problem = failure.message
         }
     }
 
     private func sharePDF() {
         do {
             shared = SharedFile(url: try ReportPDF.render(report: report, includeNotes: includeNotes, profile: model.careProfile))
+            UsageAnalytics.shared.reportShared(via: "pdf", includeNotes: includeNotes, entries: report.entries.count)
         } catch {
             model.problem = String(localized: "Could not make the PDF: \(error.localizedDescription)")
         }
@@ -109,6 +119,8 @@ struct ReportView: View {
 struct ReportPage: View {
     let report: MonthReport
     let includeNotes: Bool
+    /// The PDF ends with where the app comes from: the family reading it is who it is for.
+    var showsCredit = false
     @Environment(\.careProfile) private var profile
 
     var body: some View {
@@ -183,6 +195,14 @@ struct ReportPage: View {
                 Text("\(report.receiptCount) receipts kept. Every entry shows when it was logged.")
                     .font(.footnote)
                     .foregroundStyle(Palette.textSecondary)
+            }
+
+            if showsCredit {
+                Text("Made with Kinledger, a free care log for iPhone: \(Links.appStore.absoluteString)")
+                    .font(.footnote)
+                    .foregroundStyle(Palette.textSecondary)
+                    .frame(maxWidth: .infinity)
+                    .multilineTextAlignment(.center)
             }
         }
     }

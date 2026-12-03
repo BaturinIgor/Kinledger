@@ -11,6 +11,7 @@ into the matching field in App Store Connect → App Information / version page.
 | promotional_text.txt | Promotional Text | 170 |
 | keywords.txt | Keywords (comma separated, no spaces) | 100 |
 | description.txt | Description | 4000 |
+| release_notes.txt | What’s New in This Version (updates only, not 1.0.0) | 4000 |
 | privacy_url.txt, support_url.txt | Privacy Policy URL, Support URL | |
 
 Locales: en-US, es-ES, fr-FR, de-DE, it, pt-BR, nl-NL, sv, da, no, pl, ru, uk, tr, ja, ko, zh-Hans, zh-Hant.

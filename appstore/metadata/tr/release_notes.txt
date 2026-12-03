@@ -1,0 +1,3 @@
+• Pro ekranı, ücretsiz haftayı yalnızca App Store size sunduğunda gösterir.
+• Aile raporu artık neyle yapıldığını gösteriyor, böylece yakınlarınız da Kinledger’ı bulabilir.
+• İsteğe bağlı anonim kullanım istatistikleri uygulamayı geliştirmemize yardımcı olur. Kayıtlarınız, tutarlar ya da isimler asla gönderilmez. Ben bölümünden kapatın.
