@@ -10,10 +10,14 @@ packages:
   GRDB:
     url: https://github.com/groue/GRDB.swift
     from: 7.0.0
+  # Google Analytics for Firebase: anonymous usage statistics without IDFA, as in our other apps (tools/analytics/README.md).
+  Firebase:
+    url: https://github.com/firebase/firebase-ios-sdk
+    from: "13.0.0"
 settings:
   base:
     SWIFT_VERSION: "6.0"
-    MARKETING_VERSION: "1.0.0"
+    MARKETING_VERSION: "1.0.1"
     CURRENT_PROJECT_VERSION: "1"
     SWIFT_EMIT_LOC_STRINGS: YES
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
@@ -24,6 +28,25 @@ targets:
     sources: [Kinledger]
     dependencies:
       - package: GRDB
+      # FirebaseAnalyticsCore, not FirebaseAnalytics: no IDFA (AdSupport) and no ad conversion SDK.
+      # The module is the same: import FirebaseAnalytics.
+      - package: Firebase
+        product: FirebaseAnalyticsCore
+    info:
+      path: Kinledger/Info.plist
+      properties:
+        # Without these xcodegen writes fixed 1.0 (1), and CI's build number would be lost.
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        # Firebase Analytics: no ad signals, no IDFV, no app delegate swizzling, no automatic screens.
+        # GoogleService-Info.plist is added only by the App Store build (tools/analytics/add_firebase_config.sh).
+        FirebaseAutomaticScreenReportingEnabled: false
+        FirebaseAppDelegateProxyEnabled: false
+        GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_PERSONALIZATION_SIGNALS: false
+        GOOGLE_ANALYTICS_IDFV_COLLECTION_ENABLED: false
+        GOOGLE_ANALYTICS_REGISTRATION_WITH_AD_NETWORK_ENABLED: false
+        # Firebase collects nothing by itself: UsageAnalytics.start() turns it on unless the person turned it off in Me.
+        FIREBASE_ANALYTICS_COLLECTION_ENABLED: false
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.kinledger
@@ -41,6 +64,8 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         ENABLE_PREVIEWS: YES
+        # Firebase through Swift Package Manager needs -ObjC.
+        OTHER_LDFLAGS: ["$(inherited)", "-ObjC"]
   KinledgerTests:
     type: bundle.unit-test
     platform: iOS

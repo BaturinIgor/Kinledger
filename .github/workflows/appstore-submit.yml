@@ -1,7 +1,7 @@
 name: App Store submit
 
 # Run from the Actions tab once the listing is filled and a build is processed.
-# Attaches the newest 1.0 build, adds the subscriptions and sends the version to App Review.
+# Attaches the newest build of the version in appstore/listing.json, adds the subscriptions and sends the version to App Review.
 # Release stays manual after approval. Script: appstore/submit_review.py.
 
 on:

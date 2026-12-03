@@ -5,6 +5,7 @@ name: TestFlight
 # link with a tester limit and the test information in 18 languages (appstore/setup_beta.py).
 #
 # Secrets: ASC_KEY_ID, ASC_ISSUER_ID, ASC_PRIVATE_KEY. Cloud signing needs the key's role to be Admin.
+# Optional GOOGLE_SERVICE_INFO_PLIST turns on anonymous statistics (tools/analytics/README.md).
 # For outside testers: REVIEW_FIRST_NAME, REVIEW_LAST_NAME, REVIEW_PHONE, REVIEW_EMAIL, optional FEEDBACK_EMAIL.
 
 on:
@@ -24,6 +25,18 @@ jobs:
           xcode=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
           sudo xcode-select -s "$xcode"
           xcodebuild -version
+
+      - name: Add Firebase config (analytics)
+        # Without the secret the build still goes through, with statistics off (tools/analytics/README.md).
+        env:
+          GOOGLE_SERVICE_INFO_PLIST: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST }}
+        # 1.0.0 was declared to App Review without analytics, so its builds never get the config.
+        run: |
+          version=$(grep -m1 'MARKETING_VERSION' project.yml | sed 's/.*: *//; s/"//g')
+          case "$version" in
+            1.0|1.0.0) echo "::notice::$version ships without statistics (its App Privacy answers say none)." ;;
+            *) tools/analytics/add_firebase_config.sh app.kinledger ;;
+          esac
 
       - name: Generate Xcode project
         run: |

@@ -12,6 +12,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Use the newest Xcode
+        # Firebase 13 needs Swift tools 6.2 (Xcode 26); the image's default Xcode is older. Same as testflight.yml.
+        run: |
+          xcode=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          sudo xcode-select -s "$xcode"
+          xcodebuild -version
+
       - name: Generate Xcode project
         run: |
           brew install xcodegen

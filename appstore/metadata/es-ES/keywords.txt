@@ -1,1 +1,1 @@
-cuidador,mayores,padres,diario,gastos,recibos,familia,informe,demencia,mamá,papá,horas,cuidados
+cuidador,mayores,padres,gastos,recibos,familia,informe,demencia,mamá,papá,horas

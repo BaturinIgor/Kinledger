@@ -45,7 +45,10 @@ struct TaxExportView: View {
                     .foregroundStyle(Palette.textSecondary)
 
                 PrimaryButton(title: String(localized: "Export for \(String(year))")) {
-                    if let url = model.exportTaxYear(year) { shared = SharedFile(url: url) }
+                    if let url = model.exportTaxYear(year) {
+                        shared = SharedFile(url: url)
+                        UsageAnalytics.shared.taxExported()
+                    }
                 }
                 .disabled(summary.expenses.isEmpty)
             }
@@ -53,6 +56,7 @@ struct TaxExportView: View {
         }
         .background(Palette.background)
         .navigationTitle("Tax export")
+        .analyticsScreen("tax_export")
         .sheet(item: $shared) { file in ShareSheet(items: [file.url]) }
     }
 }

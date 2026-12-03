@@ -25712,6 +25712,536 @@
           }
         }
       }
+    },
+    "Counts such as how many entries you log and which screens you open. Never what you write, amounts, receipts or names.": {
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tal som hvor mange registreringer du laver, og hvilke skærme du åbner. Aldrig det, du skriver, beløb, kvitteringer eller navne."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zahlen wie die Anzahl deiner Einträge und welche Bildschirme du öffnest. Nie, was du schreibst, Beträge, Belege oder Namen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recuentos como cuántas entradas registras y qué pantallas abres. Nunca lo que escribes, importes, recibos ni nombres."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Des chiffres comme le nombre d’entrées et les écrans que vous ouvrez. Jamais ce que vous écrivez, les montants, les reçus ou les noms."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conteggi come quante voci registri e quali schermate apri. Mai ciò che scrivi, importi, ricevute o nomi."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "記録した件数や開いた画面などの数だけです。書いた内容、金額、レシート、名前は送りません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기록한 항목 수, 연 화면 같은 숫자만 보냅니다. 작성한 내용, 금액, 영수증, 이름은 보내지 않습니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tall som hvor mange oppføringer du logger og hvilke skjermer du åpner. Aldri det du skriver, beløp, kvitteringer eller navn."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aantallen zoals hoeveel items je vastlegt en welke schermen je opent. Nooit wat je schrijft, bedragen, bonnetjes of namen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liczby, np. ile wpisów dodajesz i które ekrany otwierasz. Nigdy to, co piszesz, kwoty, paragony ani imiona."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contagens como quantos registros você faz e quais telas abre. Nunca o que você escreve, valores, recibos ou nomes."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Только числа: сколько записей вы делаете и какие экраны открываете. Никогда то, что вы пишете, суммы, чеки или имена."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antal, till exempel hur många poster du loggar och vilka skärmar du öppnar. Aldrig det du skriver, belopp, kvitton eller namn."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaç kayıt eklediğiniz ve hangi ekranları açtığınız gibi sayılar. Yazdıklarınız, tutarlar, fişler veya adlar asla gönderilmez."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Лише числа: скільки записів ви робите і які екрани відкриваєте. Ніколи те, що ви пишете, суми, чеки чи імена."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅限数量，例如你记录了多少条、打开了哪些页面。绝不包括你写的内容、金额、收据或姓名。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "僅限數量，例如你記錄了多少筆、開啟了哪些畫面。絕不包括你寫的內容、金額、收據或姓名。"
+          }
+        }
+      }
+    },
+    "Made with Kinledger, a free care log for iPhone: %@": {
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lavet med Kinledger, en gratis omsorgsdagbog til iPhone: %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erstellt mit Kinledger, einem kostenlosen Pflegetagebuch für das iPhone: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hecho con Kinledger, un diario de cuidados gratis para iPhone: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fait avec Kinledger, un journal d’aide gratuit pour iPhone : %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Creato con Kinledger, un diario di assistenza gratuito per iPhone: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kinledgerで作成。iPhone用の無料の介護記録アプリ：%@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kinledger로 만들었습니다. iPhone용 무료 돌봄 기록 앱: %@"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laget med Kinledger, en gratis omsorgslogg for iPhone: %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemaakt met Kinledger, een gratis zorglogboek voor iPhone: %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zrobione w Kinledger, darmowym dzienniku opieki na iPhone’a: %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feito com Kinledger, um diário de cuidados grátis para iPhone: %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сделано в Kinledger, бесплатном журнале ухода для iPhone: %@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gjord med Kinledger, en gratis omsorgsdagbok för iPhone: %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kinledger ile yapıldı, iPhone için ücretsiz bakım günlüğü: %@"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зроблено в Kinledger, безкоштовному журналі догляду для iPhone: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "由 Kinledger 制作，免费的 iPhone 照护记录本：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "由 Kinledger 製作，免費的 iPhone 照護紀錄本：%@"
+          }
+        }
+      }
+    },
+    "Renews automatically until you cancel. Cancel in Settings any time, at least 24 hours before the period ends.": {
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fornyes automatisk, indtil du opsiger. Opsig når som helst i Indstillinger, senest 24 timer før perioden slutter."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verlängert sich automatisch, bis du kündigst. Kündige jederzeit in den Einstellungen, spätestens 24 Stunden vor Ende des Zeitraums."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se renueva automáticamente hasta que canceles. Cancela cuando quieras en Ajustes, al menos 24 horas antes de que termine el periodo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renouvellement automatique jusqu’à résiliation. Résiliez à tout moment dans Réglages, au moins 24 heures avant la fin de la période."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si rinnova automaticamente finché non disdici. Disdici quando vuoi in Impostazioni, almeno 24 ore prima della fine del periodo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解約するまで自動更新されます。期間終了の24時間前までに、設定からいつでも解約できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "해지할 때까지 자동으로 갱신됩니다. 기간이 끝나기 최소 24시간 전까지 설정에서 언제든 해지할 수 있습니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fornyes automatisk til du sier opp. Si opp når som helst i Innstillinger, senest 24 timer før perioden er over."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wordt automatisch verlengd tot je opzegt. Zeg op wanneer je wilt in Instellingen, uiterlijk 24 uur voor het einde van de periode."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odnawia się automatycznie, dopóki nie anulujesz. Anuluj w dowolnej chwili w Ustawieniach, najpóźniej 24 godziny przed końcem okresu."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renova automaticamente até você cancelar. Cancele a qualquer momento em Ajustes, pelo menos 24 horas antes do fim do período."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Продлевается автоматически, пока вы не отмените. Отменить можно в Настройках в любой момент, не позднее чем за 24 часа до конца периода."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Förnyas automatiskt tills du säger upp. Säg upp när som helst i Inställningar, senast 24 timmar innan perioden slutar."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İptal edene kadar otomatik olarak yenilenir. Dönem bitmeden en az 24 saat önce Ayarlar’dan istediğiniz zaman iptal edin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подовжується автоматично, доки ви не скасуєте. Скасувати можна в Параметрах будь-коли, не пізніше ніж за 24 години до кінця періоду."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在您取消前自动续订。可随时在“设置”中取消，但需在当期结束前至少 24 小时取消。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在您取消前自動續訂。可隨時在「設定」中取消，但需在當期結束前至少 24 小時取消。"
+          }
+        }
+      }
+    },
+    "Share anonymous usage statistics": {
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Del anonym brugsstatistik"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anonyme Nutzungsstatistik teilen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compartir estadísticas de uso anónimas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partager des statistiques d’utilisation anonymes"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Condividi statistiche d’uso anonime"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "匿名の利用統計を共有"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "익명 사용 통계 공유"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Del anonym bruksstatistikk"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anonieme gebruiksstatistieken delen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Udostępniaj anonimowe statystyki użycia"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compartilhar estatísticas de uso anônimas"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Делиться анонимной статистикой"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dela anonym användningsstatistik"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anonim kullanım istatistiklerini paylaş"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ділитися анонімною статистикою"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "共享匿名使用统计"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分享匿名使用統計"
+          }
+        }
+      }
+    },
+    "Subscribe": {
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abonnér"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abonnieren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suscribirse"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "S’abonner"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abbonati"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "登録する"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "구독하기"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abonner"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abonneren"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subskrybuj"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Assinar"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оформить подписку"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prenumerera"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abone ol"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оформити підписку"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "订阅"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "訂閱"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

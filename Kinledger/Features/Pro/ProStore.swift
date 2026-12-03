@@ -16,6 +16,9 @@ final class ProStore {
     private(set) var products: [Product] = []
     private(set) var isPro = false
     private(set) var isLoading = false
+    /// The App Store offers this Apple ID the free week: a new subscriber and a trial set up for the plans.
+    /// false until StoreKit answers, so the paywall never promises a trial that would not come.
+    private(set) var trialEligible = false
     var message: String?
 
     private var updates: Task<Void, Never>?
@@ -49,6 +52,7 @@ final class ProStore {
         defer { isLoading = false }
         do {
             products = try await Product.products(for: Self.productIDs)
+            trialEligible = await Self.offersTrial(products)
         } catch {
             message = String(localized: "Prices could not load. Check the connection and try again.")
         }
@@ -66,26 +70,40 @@ final class ProStore {
         isPro = Self.unlocks(owned)
     }
 
+    /// A free trial is set up on the plans and this Apple ID has not used one in the group yet.
+    private static func offersTrial(_ products: [Product]) async -> Bool {
+        guard let subscription = products.compactMap(\.subscription).first(where: {
+            $0.introductoryOffer?.paymentMode == .freeTrial
+        }) else { return false }
+        return await subscription.isEligibleForIntroOffer
+    }
+
     nonisolated static func unlocks(_ owned: Set<String>) -> Bool {
         !owned.isDisjoint(with: productIDs)
     }
 
     func purchase(_ product: Product) async {
+        let analytics = UsageAnalytics.shared
+        analytics.purchaseStarted(product.id)
         do {
             switch try await product.purchase() {
             case .success(.verified(let transaction)):
                 await transaction.finish()
                 await refreshEntitlements()
+                analytics.purchase(product, isTrial: transaction.offerType == .introductory)  // the only introductory offer is the free week
             case .success(.unverified):
+                analytics.purchaseFailed(product.id)
                 message = String(localized: "The App Store could not confirm this purchase.")
             case .pending:
+                analytics.purchasePending(product.id)
                 message = String(localized: "Waiting for approval. Pro turns on as soon as it is approved.")
             case .userCancelled:
-                break
+                analytics.purchaseCancelled(product.id)
             @unknown default:
                 break
             }
         } catch {
+            analytics.purchaseFailed(product.id)
             message = String(localized: "The purchase did not go through: \(error.localizedDescription)")
         }
     }
@@ -94,8 +112,10 @@ final class ProStore {
         do {
             try await AppStore.sync()
             await refreshEntitlements()
+            UsageAnalytics.shared.restore(result: isPro ? "found" : "not_found")
             if !isPro { message = String(localized: "No Pro subscription was found for this Apple ID.") }
         } catch {
+            UsageAnalytics.shared.restore(result: "failed")
             message = String(localized: "Could not restore: \(error.localizedDescription)")
         }
     }

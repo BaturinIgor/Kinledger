@@ -6,6 +6,12 @@ struct PaywallView: View {
     @Environment(ProStore.self) private var pro
     @Environment(\.dismiss) private var dismiss
     @State private var choice = ProStore.yearlyID
+    /// For statistics: me, tax_export, report_pdf or report_link.
+    var source = "other"
+    @State private var openedAt = Date()
+
+    /// The free week is promised only when the App Store will really give it (and in screenshots).
+    private var showsTrial: Bool { pro.trialEligible || ScreenshotData.isActive }
 
     var body: some View {
         NavigationStack {
@@ -48,7 +54,7 @@ struct PaywallView: View {
             .background(Palette.background)
             .safeAreaInset(edge: .bottom) {
                 VStack(spacing: 8) {
-                    PrimaryButton(title: String(localized: "Try free for 7 days")) {
+                    PrimaryButton(title: showsTrial ? String(localized: "Try free for 7 days") : String(localized: "Subscribe")) {
                         guard let product = pro.products.first(where: { $0.id == choice }) else { return }
                         Task {
                             await pro.purchase(product)
@@ -56,7 +62,9 @@ struct PaywallView: View {
                         }
                     }
                     .disabled(pro.products.isEmpty && !ScreenshotData.isActive)
-                    Text("Free for 7 days, then the plan you chose, renewing automatically until you cancel. Cancel in Settings any time, at least 24 hours before the trial or period ends.")
+                    Text(showsTrial
+                         ? String(localized: "Free for 7 days, then the plan you chose, renewing automatically until you cancel. Cancel in Settings any time, at least 24 hours before the trial or period ends.")
+                         : String(localized: "Renews automatically until you cancel. Cancel in Settings any time, at least 24 hours before the period ends."))
                         .font(.footnote)
                         .foregroundStyle(Palette.textSecondary)
                         .multilineTextAlignment(.center)
@@ -83,6 +91,16 @@ struct PaywallView: View {
                 }
             }
             .task { if pro.products.isEmpty { await pro.loadProducts() } }
+            .analyticsScreen("paywall")
+            .onAppear {
+                openedAt = Date()
+                UsageAnalytics.shared.paywallShown(source: source, trial: pro.trialEligible)
+            }
+            .onDisappear {
+                UsageAnalytics.shared.paywallClosed(source: source, purchased: pro.isPro,
+                                                    seconds: Int(Date().timeIntervalSince(openedAt)))
+            }
+            .onChange(of: choice) { _, id in UsageAnalytics.shared.planSelected(id) }
         }
     }
 

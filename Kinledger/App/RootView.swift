@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 
 /// Tabs from the mockups: Today, Log, a center + for a new entry, Report, Me.
@@ -6,16 +7,19 @@ struct RootView: View {
 
     @Environment(AppModel.self) private var model
     @Environment(ReportReminderCenter.self) private var reminders
+    @Environment(\.requestReview) private var requestReview
     @State private var selection: Tab = DesignFlags.initialTab
     @State private var isLogging = false
 
     var body: some View {
         TabView(selection: $selection) {
             TodayView(onLogCare: { isLogging = true })
+                .analyticsScreen("today")
                 .tabItem { Label("Today", systemImage: "house") }
                 .tag(Tab.today)
 
             LogListView()
+                .analyticsScreen("log")
                 .tabItem { Label("Log", systemImage: "list.bullet") }
                 .tag(Tab.log)
 
@@ -24,10 +28,12 @@ struct RootView: View {
                 .tag(Tab.add)
 
             ReportView()
+                .analyticsScreen("report")
                 .tabItem { Label("Report", systemImage: "doc.text") }
                 .tag(Tab.report)
 
             MeView()
+                .analyticsScreen("me")
                 .tabItem { Label("Me", systemImage: "person") }
                 .tag(Tab.me)
         }
@@ -40,10 +46,23 @@ struct RootView: View {
         }
         .onChange(of: reminders.openMonth) { _, month in
             // A tapped reminder opens the report preview; nothing is sent.
-            if month != nil { selection = .report }
+            if month != nil {
+                selection = .report
+                UsageAnalytics.shared.reminderOpened()
+            }
+        }
+        .onChange(of: model.entries.count) { old, new in
+            guard new > old, ReviewPrompt.shouldAsk(entries: new) else { return }
+            Task {
+                // after the quick log sheet has gone, so the prompt is not lost under it
+                try? await Task.sleep(for: .seconds(1.5))
+                requestReview()
+                UsageAnalytics.shared.reviewPrompted(entries: new)
+            }
         }
         .sheet(isPresented: $isLogging) {
             QuickLogView()
+                .analyticsScreen("quick_log")
         }
         .safeAreaInset(edge: .top) {
             if let problem = model.problem {

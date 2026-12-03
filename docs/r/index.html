@@ -41,6 +41,7 @@
   .amounts { text-align: right; flex: none; font-size: 15px; }
   .line { display: flex; justify-content: space-between; padding: 4px 0; }
   footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 24px; }
+  footer a { color: inherit; }
   .message { text-align: center; padding: 48px 0; color: var(--muted); }
 </style>
 </head>
@@ -96,6 +97,18 @@
     .then((r) => r.ok ? r.json() : Promise.reject(r.status))
     .then(render)
     .catch(() => show(T.failed));
+
+  // The family reading the report is who Kinledger is for: its name in the footer leads to the App Store.
+  const APP_STORE = "https://apps.apple.com/app/id6836509249";
+  function footer(text) {
+    const node = el("footer", null, "");
+    const at = text.lastIndexOf("Kinledger");
+    if (at < 0) { node.textContent = text; return node; }
+    const link = document.createElement("a");
+    link.href = APP_STORE; link.rel = "noopener"; link.textContent = "Kinledger";
+    node.append(text.slice(0, at), link, text.slice(at + "Kinledger".length));
+    return node;
+  }
 
   function render(report) {
     if (!report) return show(T.off);
@@ -160,7 +173,7 @@
     if (!entries.length) list.append(el("p", "meta", T.empty));
     nodes.push(list);
 
-    nodes.push(el("footer", null, fill(T.footer, { receipts: count(T.receipts, receipts) })));
+    nodes.push(footer(fill(T.footer, { receipts: count(T.receipts, receipts) })));
     app.replaceChildren(...nodes);
   }
 })();

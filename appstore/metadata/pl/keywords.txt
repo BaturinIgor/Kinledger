@@ -1,1 +1,1 @@
-opiekun,senior,rodzic,dziennik,wydatki,paragony,rodzina,raport,demencja,mama,tata,godziny,opieka
+opiekun,senior,rodzic,wydatki,paragony,rodzina,raport,demencja,mama,tata,godziny,opieka

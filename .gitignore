@@ -10,3 +10,6 @@ build/
 # macOS
 .DS_Store
 __pycache__/
+
+# Firebase: the app's config file is not committed (see tools/analytics/README.md)
+GoogleService-Info.plist

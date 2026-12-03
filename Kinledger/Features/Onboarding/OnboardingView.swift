@@ -42,7 +42,10 @@ struct OnboardingView: View {
             .safeAreaInset(edge: .bottom) {
                 VStack(spacing: 8) {
                     if step == 1 {
-                        PrimaryButton(title: String(localized: "Next")) { step = 2 }
+                        PrimaryButton(title: String(localized: "Next")) {
+                            step = 2
+                            UsageAnalytics.shared.onboardingStep(2)
+                        }
                             .disabled(!canContinue)
                     } else {
                         PrimaryButton(title: String(localized: "Start logging"), action: finish)
@@ -60,12 +63,17 @@ struct OnboardingView: View {
                     }
                 } else if model.cloud.isConfigured {
                     ToolbarItem(placement: .topBarTrailing) {
-                        Button("Restore") { isRestoring = true }
+                        Button("Restore") {
+                            isRestoring = true
+                            UsageAnalytics.shared.onboardingRestoreOpened()
+                        }
                     }
                 }
             }
             .sheet(isPresented: $isRestoring) { RestoreSheet() }
         }
+        .analyticsScreen("onboarding")
+        .onAppear { UsageAnalytics.shared.onboardingStep(1) }
     }
 
     private var stepOne: some View {
@@ -115,6 +123,8 @@ struct OnboardingView: View {
     }
 
     private func finish() {
+        let named = people.filter { !$0.name.trimmingCharacters(in: .whitespaces).isEmpty }
+        UsageAnalytics.shared.onboardingComplete(recipients: named.count)
         for person in people where !person.name.trimmingCharacters(in: .whitespaces).isEmpty {
             model.saveRecipient(person)
         }

@@ -5,7 +5,9 @@ struct MeView: View {
     @Environment(ProStore.self) private var pro
     @Environment(ReportReminderCenter.self) private var reminders
     @State private var showPaywall = false
+    @State private var paywallSource = "me"
     @State private var shared: SharedFile?
+    @State private var shareStatistics = UsageAnalytics.shared.isUserEnabled
 
     var body: some View {
         NavigationStack {
@@ -28,7 +30,7 @@ struct MeView: View {
                     if pro.isPro {
                         Label("Pro is on. Thank you.", systemImage: "checkmark.seal")
                     } else {
-                        Button { showPaywall = true } label: {
+                        Button { paywallSource = "me"; showPaywall = true } label: {
                             Label("Family report and tax export", systemImage: "sparkles")
                         }
                     }
@@ -42,13 +44,16 @@ struct MeView: View {
                                 Label("Tax export", systemImage: "doc.text")
                             }
                         } else {
-                            Button { showPaywall = true } label: {
+                            Button { paywallSource = "tax_export"; showPaywall = true } label: {
                                 Label("Tax export · Pro", systemImage: "doc.text")
                             }
                         }
                     }
                     Button {
-                        if let url = model.exportAllData() { shared = SharedFile(url: url) }
+                        if let url = model.exportAllData() {
+                            shared = SharedFile(url: url)
+                            UsageAnalytics.shared.dataExported()
+                        }
                     } label: {
                         Label("Export all my data", systemImage: "square.and.arrow.up")
                     }
@@ -76,17 +81,31 @@ struct MeView: View {
                         Label("Help and contact", systemImage: "questionmark.circle")
                     }
                     Button {
-                        if let url = Diagnostics.shared.makeReport(app: .current) { shared = SharedFile(url: url) }
+                        if let url = Diagnostics.shared.makeReport(app: .current) {
+                            shared = SharedFile(url: url)
+                            UsageAnalytics.shared.diagnosticsSent()
+                        }
                     } label: {
                         Label("Send diagnostics", systemImage: "stethoscope")
                     }
                 } footer: {
                     Text("Crash reports stay on this iPhone until you send them. They contain no entries, amounts or names.")
                 }
+                // Only in the App Store install with the Firebase config: elsewhere there is nothing to turn off.
+                if UsageAnalytics.shared.configured {
+                    Section {
+                        Toggle(isOn: $shareStatistics) {
+                            Label("Share anonymous usage statistics", systemImage: "chart.bar")
+                        }
+                        .onChange(of: shareStatistics) { _, on in UsageAnalytics.shared.setEnabled(on) }
+                    } footer: {
+                        Text("Counts such as how many entries you log and which screens you open. Never what you write, amounts, receipts or names.")
+                    }
+                }
             }
             .navigationTitle("Me")
             .sheet(item: $shared) { file in ShareSheet(items: [file.url]) }
-            .sheet(isPresented: $showPaywall) { PaywallView() }
+            .sheet(isPresented: $showPaywall) { PaywallView(source: paywallSource) }
         }
     }
 }
@@ -98,9 +117,14 @@ extension MeView {
             get: { reminders.isOn },
             set: { on in
                 if on {
-                    Task { await reminders.turnOn(entries: model.entries) }
+                    Task {
+                        await reminders.turnOn(entries: model.entries)
+                        // iOS may refuse notifications: only a reminder that is really on counts.
+                        if reminders.isOn { UsageAnalytics.shared.reminderChanged(on: true) }
+                    }
                 } else {
                     reminders.turnOff()
+                    UsageAnalytics.shared.reminderChanged(on: false)
                 }
             }
         )
