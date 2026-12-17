@@ -1,1 +1,1 @@
-ouderen,uitgaven,bonnen,familie,verslag,dementie,mama,papa,uren,zorg
+ouderen,uitgaven,bonnen,familie,verslag,dementie,papa,uren,zorg

@@ -1,1 +1,1 @@
-anhörigvård,äldre,dagbok,utgifter,kvitton,familj,rapport,demens,mamma,pappa,timmar,omsorg
+anhörig,äldre,föräldrar,anhörigvård,dagbok,utgifter,kvitton,familj,rapport,demens,mamma,pappa,timmar

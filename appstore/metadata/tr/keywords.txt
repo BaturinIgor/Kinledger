@@ -1,1 +1,1 @@
-yaşlı,günlük,harcama,fiş,aile,rapor,demans,anne,baba,saat,bakıcı
+bakıcı,yaşlı,günlük,harcama,fiş,aile,rapor,demans,anne,baba,saat
