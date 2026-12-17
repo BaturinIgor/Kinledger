@@ -1,1 +1,1 @@
-idosos,despesas,recibos,família,relatório,demência,mãe,pai,horas
+cuidadores,idosos,despesas,recibos,família,relatório,demência,mãe,pai,horas
